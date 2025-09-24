@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOME WORK</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    h1 {
+      text-align: center;
+    }
+    .input-area {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .input-area input[type="text"] {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+    .input-area button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #f3f3f3;
+      margin: 0.3rem 0;
+      padding: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li button.remove-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    li button.remove-btn:hover {
+      background: #c0392b;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .card {
+      border: 2px solid #888;
+      border-radius: 8px;
+      padding: 16px;
+      width: 300px;
+      transition: border-color 0.3s;
+      margin-bottom: 16px;
+    }
+    .card.hovered {
+      border-color: teal;
+    }
+    .extra {
+      margin-top: 12px;
+      display: none;
+      background: #f0f0f0;
+      padding: 8px;
+      border-radius: 4px;
+    }
+    #preview {
+      margin-top: 10px;
+      font-style: italic;
+      color: #333;
+    }
+    body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+  border-color: #007BFF;
+  outline: none;
+}
+
+.error {
+  border-color: #e74c3c;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: 4px;
+  display: none;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 4px;
+  background: #007BFF;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+#formStatus {
+  margin-top: 20px;
+  font-size: 1.1rem;
+}
+ body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .color-box {
+      width: 200px;
+      height: 200px;
+      background-color: #ccc;
+      border: 2px solid #888;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .controls {
+      margin-top: 10px;
+    }
+
+    .color-button {
+      padding: 8px 12px;
+      margin: 4px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* some sample color buttons */
+    .red { background-color: red; }
+    .green { background-color: green; }
+    .blue { background-color: blue; }
+    .orange { background-color: orange; }
+
+    input[type="color"] {
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <h1>DOM MANIPULATION</h1>
+
+  <div class="input-area">
+    <input type="text" id="item-input" placeholder="Enter a new item" />
+    <button id="add-btn">Add</button>
+  </div>
+
+  <ul id="item-list">
+    <!-- Items will go here -->
+  </ul>
+  
+
+  <script>
+    // Grab references to DOM nodes
+    const inputEl = document.getElementById('item-input');
+    const addBtn = document.getElementById('add-btn');
+    const listEl = document.getElementById('item-list');
+
+    // Function to add a new item
+    function addItem() {
+      const text = inputEl.value.trim();
+      if (text === '') {
+        alert('Please enter something');
+        return;
+      }
+
+      // Create li element
+      const li = document.createElement('li');
+
+      // Create span (or text) for the item text
+      const span = document.createElement('span');
+      span.textContent = text;
+
+      // Create remove button
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = 'Remove';
+      removeBtn.classList.add('remove-btn');
+
+      // When remove button is clicked, remove this li
+      removeBtn.addEventListener('click', () => {
+        li.remove();  // modern API to remove the element from DOM :contentReference[oaicite:0]{index=0}
+      });
+
+      // Append span + button to li
+      li.appendChild(span);
+      li.appendChild(removeBtn);
+
+      // Append li to ul list
+      listEl.appendChild(li);
+
+      // Clear the input
+      inputEl.value = '';
+      inputEl.focus();
+    }
+
+    // Attach listener to "Add" button
+    addBtn.addEventListener('click', addItem);
+
+    // Also allow Enter key to add
+    inputEl.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        addItem();
+      }
+    });
+    // script.js
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('contactForm');
+  const statusDiv = document.getElementById('formStatus');
+
+  // Helper: show error for a field
+  function showError(field, message) {
+    const inputEl = form.elements[field];
+    inputEl.classList.add('error');
+    const errorSpan = form.querySelector(`.error-message[data-for="${field}"]`);
+    if (errorSpan) {
+      errorSpan.textContent = message;
+      errorSpan.style.display = 'block';
+    }
+  }
+
+  function clearError(field) {
+    const inputEl = form.elements[field];
+    inputEl.classList.remove('error');
+    const errorSpan = form.querySelector(`.error-message[data-for="${field}"]`);
+    if (errorSpan) {
+      errorSpan.textContent = '';
+      errorSpan.style.display = 'none';
+    }
+  }
+
+  // Validate form fields; returns true if valid, else false
+  function validateForm() {
+    let valid = true;
+
+    // Clear old errors
+    ['name','email','message'].forEach(f => clearError(f));
+
+    const name = form.elements['name'].value.trim();
+    const email = form.elements['email'].value.trim();
+    const message = form.elements['message'].value.trim();
+
+    if (name === '') {
+      showError('name', 'Name is required.');
+      valid = false;
+    }
+
+    if (email === '') {
+      showError('email', 'Email is required.');
+      valid = false;
+    } else {
+      // Simple email regex check
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        showError('email', 'Please enter a valid email.');
+        valid = false;
+      }
+    }
+
+    if (message === '') {
+      showError('message', 'Message cannot be empty.');
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  // Submit handler
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();  // prevent default page reload / form submit
+
+    statusDiv.textContent = '';  // clear status
+
+    if (!validateForm()) {
+      statusDiv.textContent = 'Please fix errors and try again.';
+      statusDiv.style.color = 'red';
+      return;
+    }
+
+    // Gather form data
+    const formData = {
+      name: form.elements['name'].value.trim(),
+      email: form.elements['email'].value.trim(),
+      message: form.elements['message'].value.trim(),
+    };
+
+    // You can send this via fetch / AJAX to your server
+    // For demo, simulate asynchronous submission
+    fakeSubmit(formData)
+      .then(response => {
+        statusDiv.textContent = 'Message sent successfully!';
+        statusDiv.style.color = 'green';
+        form.reset();
+      })
+      .catch(err => {
+        statusDiv.textContent = 'There was an error sending your message.';
+        statusDiv.style.color = 'red';
+      });
+  });
+
+  // Fake submission function (simulate API call)
+  function fakeSubmit(data) {
+    return new Promise((resolve, reject) => {
+      console.log('Submitting data:', data);
+      // simulate network delay
+      setTimeout(() => {
+        // randomly succeed or fail
+        if (Math.random() < 0.8) {
+          resolve({ success: true });
+        } else {
+          reject(new Error('Submission failed'));
+        }
+      }, 1000);
+    });
+  }
+});
+ const box = document.getElementById('colorBox');
+    const colorButtons = document.querySelectorAll('.color-button');
+    const customColorInput = document.getElementById('customColor');
+
+    // When any color button is clicked, change the box color
+    colorButtons.forEach(btn => {
+      btn.addEventListener('click', (event) => {
+        const color = event.currentTarget.getAttribute('data-color');
+        box.style.backgroundColor = color;
+      });
+    });
+
+    // When custom color input changes, update the box
+    customColorInput.addEventListener('input', (event) => {
+      const selected = event.target.value;  // e.g. "#aabbcc"
+      box.style.backgroundColor = selected;
+    });
+
+  </script>
+  <div class="container">
+    <h1>Contact Us</h1>
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" required />
+        <span class="error-message" data-for="name"></span>
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required />
+        <span class="error-message" data-for="email"></span>
+      </div>
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" required></textarea>
+        <span class="error-message" data-for="message"></span>
+      </div>
+      <button type="submit">Send</button>
+    </form>
+
+    <div id="formStatus"></div>
+  </div>
+<h1>Color Box Demo</h1>
+
+  <div class="color-box" id="colorBox"></div>
+
+  <div class="controls">
+    <button class="color-button red" data-color="red">Red</button>
+    <button class="color-button green" data-color="green">Green</button>
+    <button class="color-button blue" data-color="blue">Blue</button>
+    <button class="color-button orange" data-color="orange">Orange</button>
+    <br />
+    <label for="customColor">Custom color:</label>
+    <input type="color" id="customColor" />
+
+</body>
+</html>
